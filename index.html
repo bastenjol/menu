@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-fr="Bastien Enjolras — Accueil">Bastien Enjolras — Home</title>
+<meta name="description" content="Bastien Enjolras">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@300;400;500;700&family=Geist:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0a0a0b;
+  --bg-2: #111113;
+  --fg: #f3f3f1;
+  --fg-dim: #8a8a88;
+  --fg-faint: #4a4a48;
+  --red: #ff1f3d;
+  --red-dim: rgba(255, 31, 61, 0.55);
+  --red-faint: rgba(255, 31, 61, 0.10);
+  --grid: rgba(255, 255, 255, 0.035);
+  --grid-strong: rgba(255, 255, 255, 0.075);
+  --hairline: rgba(255, 255, 255, 0.10);
+
+  --serif: "Anton", Impact, "Arial Narrow", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Geist", system-ui, sans-serif;
+
+  --maxw: 1400px;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+
+  --radius-sm: 6px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   FONDS : nappe rouge "liquide" (figée, qui clignote) + grille CAO + vignette
+   ============================================ */
+.bg-liquid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background:
+    radial-gradient(circle at 22% 70%, rgba(140,10,25,0.55) 0%, transparent 38%),
+    radial-gradient(circle at 78% 30%, rgba(255,31,61,0.32) 0%, rgba(140,10,25,0.25) 22%, transparent 42%),
+    radial-gradient(circle at 55% 55%, rgba(110,8,20,0.35) 0%, transparent 45%),
+    radial-gradient(circle at 40% 15%, rgba(140,10,25,0.30) 0%, transparent 30%),
+    var(--bg);
+}
+
+.bg-static {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% 0%, transparent 40%, rgba(0,0,0,0.55) 100%),
+    radial-gradient(circle at 80% 20%, var(--red-faint) 0%, transparent 35%),
+    linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+    radial-gradient(circle at 92% 8%, rgba(255,31,61,0.17) 0%, rgba(255,31,61,0.06) 18%, transparent 36%);
+  background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100%;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, no-repeat;
+}
+
+/* ============================================
+   ENTÊTE FLOTTANTE
+   ============================================ */
+header.nav {
+  position: fixed;
+  top: clamp(0.6rem, 1.8vw, 1.1rem);
+  left: var(--pad);
+  right: var(--pad);
+  max-width: var(--maxw);
+  margin-inline: auto;
+  z-index: 50;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(17, 17, 19, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 14px 34px -16px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 12px var(--red);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.nav-right { display: flex; align-items: center; gap: 1.8rem; }
+
+.lang-toggle {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  padding: 0.34rem 0.62rem;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+.lang-toggle:hover { border-color: var(--red-dim); }
+.lang-toggle span[data-lang] { color: var(--fg-faint); transition: color 0.3s ease; }
+.lang-toggle span[data-lang].active { color: var(--red); }
+.lang-toggle .sep { color: var(--fg-faint); margin: 0 0.3rem; }
+
+/* ============================================
+   CONTENU
+   ============================================ */
+main.shell {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(7rem, 14vh, 9rem) var(--pad) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-meta {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.2s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.hero-meta .bar { width: 30px; height: 2px; background: var(--red); border-radius: var(--radius-pill); }
+.hero-meta .loc { color: var(--fg); }
+.hero-meta .right { margin-left: auto; color: var(--red); }
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+h1 .name-line { display: block; overflow: hidden; }
+h1 .name-line span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: rise 1.2s cubic-bezier(.2,.7,.2,1) forwards;
+}
+h1 .name-line:nth-child(1) span { animation-delay: 0.35s; }
+h1 .name-line:nth-child(2) span { animation-delay: 0.55s; }
+h1 .name-line:nth-child(2) span::after {
+  content: '.';
+  color: var(--red);
+  display: inline-block;
+  animation: pulse 1.6s ease-in-out infinite;
+  text-shadow: 0 0 24px var(--red);
+}
+@keyframes rise { to { transform: translateY(0); } }
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   EN-TÊTE DE RUBRIQUE
+   ============================================ */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin: 4.5rem 0 2.5rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.6rem;
+  position: relative;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 1.15s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.sec-head::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: 0;
+  height: 2px;
+  width: 60px;
+  background: var(--red);
+  border-radius: var(--radius-pill);
+}
+.sec-num { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.18em; color: var(--red); }
+.sec-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.sec-title::after {
+  content: '';
+  width: 0.42em; height: 0.42em;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 14px var(--red), 0 0 28px rgba(255,31,61,0.6);
+  animation: pulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.sec-meta {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+@media (max-width: 760px) { .sec-meta { display: none; } }
+
+/* ============================================
+   LES CASES (portes d'entrée)
+   ============================================ */
+.gates {
+  display: grid;
+  /* S'adapte seul au nombre de cases : 2, 3, 10… (min. 340 px par case) */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 1.5rem;
+}
+
+.gate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  padding: 2.2rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: rgba(10,10,11,0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: border-color 0.5s cubic-bezier(.2,.7,.3,1), transform 0.5s cubic-bezier(.2,.7,.3,1);
+}
+/* Entrée en cascade : le délai de chaque case est calculé par le script (--i = rang) */
+.gate { animation: slideInLeft 0.95s calc(1.2s + var(--i, 0) * 0.12s) cubic-bezier(.2,.7,.3,1) forwards; }
+.gate:nth-child(even) { animation-name: slideInRight; }
+@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(60px); }  to { opacity: 1; transform: none; } }
+
+.gate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--red-faint), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.gate:hover, .gate:focus-visible {
+  border-color: var(--red);
+  transform: translateY(-4px);
+  outline: none;
+}
+.gate:hover::before, .gate:focus-visible::before { opacity: 1; }
+
+/* Coins façon plan CAO */
+.corner { position: absolute; width: 10px; height: 10px; border: 1px solid var(--red); }
+.corner.tl { top: 8px;    left: 8px;   border-right: none; border-bottom: none; border-top-left-radius: var(--radius-sm); }
+.corner.tr { top: 8px;    right: 8px;  border-left: none;  border-bottom: none; border-top-right-radius: var(--radius-sm); }
+.corner.bl { bottom: 8px; left: 8px;   border-right: none; border-top: none;    border-bottom-left-radius: var(--radius-sm); }
+.corner.br { bottom: 8px; right: 8px;  border-left: none;  border-top: none;    border-bottom-right-radius: var(--radius-sm); }
+
+.gate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  position: relative;
+}
+.gate-top .num { color: var(--red); }
+.gate-top .url { color: var(--fg-faint); letter-spacing: 0.08em; text-transform: none; transition: color 0.4s ease; }
+.gate:hover .gate-top .url { color: var(--fg-dim); }
+
+.gate-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-top: 1.8rem;
+  transition: color 0.4s ease;
+  position: relative;
+}
+.gate:hover .gate-title { color: var(--red); }
+
+.gate-cat {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-top: 0.6rem;
+  position: relative;
+}
+
+.gate-desc {
+  margin-top: 1.25rem;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--fg);
+  position: relative;
+}
+.gate-desc strong { color: var(--red); font-weight: 500; }
+
+/* Visuel nuancier */
+.swatches { display: flex; gap: 0.45rem; margin-top: 1.4rem; position: relative; flex-wrap: wrap; }
+.swatches span {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.14);
+  transition: transform 0.45s cubic-bezier(.2,.7,.3,1);
+}
+.gate:hover .swatches span { transform: translateY(-4px); }
+.gate:hover .swatches span:nth-child(2) { transition-delay: 0.04s; }
+.gate:hover .swatches span:nth-child(3) { transition-delay: 0.08s; }
+.gate:hover .swatches span:nth-child(4) { transition-delay: 0.12s; }
+.gate:hover .swatches span:nth-child(5) { transition-delay: 0.16s; }
+.gate:hover .swatches span:nth-child(6) { transition-delay: 0.20s; }
+.gate:hover .swatches span:nth-child(7) { transition-delay: 0.24s; }
+
+/* Visuel portfolio : puces */
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.4rem; position: relative; }
+.chip {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+  transition: border-color 0.3s ease;
+}
+.gate:hover .chip { border-color: var(--red-dim); }
+
+/* Puces + filigrane côte à côte (carte MiProd) */
+.chips-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; position: relative; }
+.chips-row .chips { margin-top: 1.4rem; }
+.gate-mark {
+  height: 64px;
+  width: auto;
+  opacity: 0.85;
+  transition: transform 0.45s cubic-bezier(.2,.7,.3,1), opacity 0.45s ease;
+}
+.gate:hover .gate-mark { opacity: 1; transform: translateY(-4px) rotate(-4deg); }
+
+/* Bouton d'entrée (remplissage rouge qui glisse, comme le bouton PDF du portfolio) */
+.gate-cta {
+  margin-top: auto;
+  padding-top: 2rem;
+  position: relative;
+}
+.gate-cta .btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s cubic-bezier(.2,.7,.3,1), border-color 0.4s cubic-bezier(.2,.7,.3,1);
+}
+.gate-cta .btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(.2,.7,.3,1);
+}
+.gate-cta .btn span { position: relative; z-index: 1; }
+.gate-cta .btn .arrow { transition: transform 0.4s cubic-bezier(.2,.7,.3,1); }
+.gate:hover .btn, .gate:focus-visible .btn { color: var(--fg); border-color: var(--red); }
+.gate:hover .btn::before, .gate:focus-visible .btn::before { transform: translateX(0); }
+.gate:hover .btn .arrow { transform: translate(3px, -3px); }
+
+
+footer {
+  position: relative;
+  z-index: 10;
+  padding: 2rem var(--pad);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-top: 1px solid var(--hairline);
+  background: var(--bg);
+}
+footer a { color: var(--fg-dim); text-decoration: none; transition: color 0.3s ease; }
+footer a:hover { color: var(--red); }
+
+@media (max-width: 760px) {
+  h1 { font-size: clamp(4.5rem, 19vw, 8rem); letter-spacing: 0; line-height: 0.95; }
+  .gate { padding: 1.8rem; min-height: 0; }
+  .hero-meta .right { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-liquid" id="liquid"></div>
+<div class="bg-static"></div>
+
+<header class="nav">
+  <div class="nav-logo"><span class="dot"></span> Bastien Enjolras</div>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" type="button" aria-label="Language / Langue">
+      <span data-lang="en">EN</span><span class="sep">/</span><span data-lang="fr">FR</span>
+    </button>
+  </div>
+</header>
+
+<main class="shell">
+
+  <div class="hero-meta">
+    <span class="bar"></span>
+    <span class="loc">GARDANNE — FR</span>
+    <span class="right" data-fr="[ACCUEIL · CHOISISSEZ UNE DESTINATION]">[HOME · PICK A DESTINATION]</span>
+  </div>
+
+  <h1>
+    <span class="name-line"><span>Bastien</span></span>
+    <span class="name-line"><span>Enjolras</span></span>
+  </h1>
+
+  <div class="sec-head">
+    <span class="sec-num">/00</span>
+    <h2 class="sec-title">Menu</h2>
+    <span class="sec-meta" data-fr="— OÙ ALLER ?">— WHERE TO?</span>
+  </div>
+
+  <div class="gates">
+
+    <!-- PORTFOLIO -->
+    <a class="gate" href="https://portfolio.bastien-enjolras.org">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <div class="gate-top">
+        <span class="num">/01</span>
+        <span class="url">portfolio.bastien-enjolras.org</span>
+      </div>
+      <div class="gate-title">Portfolio</div>
+      <div class="gate-cat" data-fr="CV · COMPÉTENCES · PROJETS · ENGAGEMENT">RESUME · SKILLS · PROJECTS · ENGAGEMENT</div>
+      <p class="gate-desc" data-fr="Mon parcours d'élève-ingénieur, mon <strong>CV</strong> à télécharger et mes projets, de la <strong>conception de circuits intégrés</strong> à la <strong>mécatronique</strong>.">
+        My engineering-student journey, a downloadable <strong>resume</strong> and my projects, from <strong>IC design</strong> to <strong>mechatronics</strong>.
+      </p>
+      <div class="chips">
+        <span class="chip">Cadence Virtuoso</span>
+        <span class="chip">SolidWorks</span>
+        <span class="chip">STM32</span>
+        <span class="chip">KiCad</span>
+      </div>
+      <div class="gate-cta">
+        <div class="btn"><span data-fr="Voir le portfolio">View portfolio</span><span class="arrow">↗</span></div>
+      </div>
+    </a>
+
+    <!-- NUANCIER -->
+    <a class="gate" href="https://colorchart.bastien-enjolras.org">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <div class="gate-top">
+        <span class="num">/02</span>
+        <span class="url">colorchart.bastien-enjolras.org</span>
+      </div>
+      <div class="gate-title" data-fr="Nuancier">Color Chart</div>
+      <div class="gate-cat" data-fr="COULEURS · ASSOCIATIONS · TENUES">COLORS · PAIRINGS · OUTFITS</div>
+      <p class="gate-desc" data-fr="Un nuancier interactif pour trouver des <strong>associations de couleurs</strong> qui fonctionnent et des <strong>idées de tenues</strong>.">
+        An interactive color chart to find <strong>color pairings</strong> that work and get <strong>outfit ideas</strong>.
+      </p>
+      <div class="swatches" aria-hidden="true">
+        <span style="background:#1f2a44"></span>
+        <span style="background:#c8b89a"></span>
+        <span style="background:#6b7a4f"></span>
+        <span style="background:#7a2e2e"></span>
+        <span style="background:#e9e4da"></span>
+        <span style="background:#3b3b3d"></span>
+        <span style="background:#ff1f3d"></span>
+      </div>
+      <div class="gate-cta">
+        <div class="btn"><span data-fr="Ouvrir le nuancier">Open color chart</span><span class="arrow">↗</span></div>
+      </div>
+    </a>
+
+    <!-- MIPROD -->
+    <a class="gate" href="https://miprod.bastien-enjolras.org">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <div class="gate-top">
+        <span class="num">/03</span>
+        <span class="url">miprod.bastien-enjolras.org</span>
+      </div>
+      <div class="gate-title">MiProd</div>
+      <div class="gate-cat" data-fr="CLUB PHOTO · FORMATIONS · CHARTE GRAPHIQUE">PHOTO CLUB · TRAINING · BRAND GUIDELINES</div>
+      <p class="gate-desc" data-fr="Le site du <strong>club photo</strong> MiProd : <strong>formations</strong>, charte graphique, événements et photos du club.">
+        The website of the MiProd <strong>photo club</strong>: <strong>training sessions</strong>, brand guidelines, events and the club's photos.
+      </p>
+      <div class="chips-row">
+        <div class="chips">
+          <span class="chip" data-fr="Photographie">Photography</span>
+          <span class="chip" data-fr="Vidéographie">Videography</span>
+        </div>
+        <img class="gate-mark" src="assets/miprod-filigrane.png" alt="" width="161" height="200">
+      </div>
+      <div class="gate-cta">
+        <div class="btn"><span data-fr="Voir le site MiProd">Visit MiProd</span><span class="arrow">↗</span></div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 — BASTIEN ENJOLRAS</span>
+  <a href="mailto:bastenjol@outlook.fr">bastenjol@outlook.fr</a>
+</footer>
+
+<script>
+/* Rang de chaque case pour l'animation en cascade (aucune retouche à faire en ajoutant une case) */
+document.querySelectorAll('.gate').forEach((g, i) => g.style.setProperty('--i', i));
+
+/* ============================================
+   BASCULE DE LANGUE FR / EN (même logique que le portfolio)
+   ============================================ */
+(function initI18n() {
+  const toggle = document.getElementById('langToggle');
+  const els = document.querySelectorAll('[data-fr]');
+  els.forEach(el => { el._en = el.innerHTML; });
+
+  function setLang(lang) {
+    els.forEach(el => { el.innerHTML = (lang === 'fr') ? el.getAttribute('data-fr') : el._en; });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    toggle.querySelectorAll('[data-lang]').forEach(s => s.classList.toggle('active', s.dataset.lang === lang));
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en'));
+  toggle.addEventListener('click', () => setLang(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+})();
+
+/* Décalage d'apparition des cases, quel que soit leur nombre */
+document.querySelectorAll('.gate').forEach((g, i) => g.style.setProperty('--i', i));
+
+/* ============================================
+   CLIGNOTEMENT DU FOND ROUGE (intensité et délai aléatoires)
+   ============================================ */
+(function initFlicker() {
+  const lc = document.getElementById('liquid');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { lc.style.opacity = '0.85'; return; }
+  let timer = null;
+  function step() {
+    lc.style.opacity = (0.55 + Math.random() * 0.40).toFixed(3);
+    timer = setTimeout(step, 140 + Math.random() * 1000);
+  }
+  function start() { if (!timer) step(); }
+  function stop()  { clearTimeout(timer); timer = null; }
+  start();
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+})();
+</script>
+</body>
+</html>
