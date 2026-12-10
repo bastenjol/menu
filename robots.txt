@@ -1,0 +1,5 @@
+# robots.txt — bastien-enjolras.org
+# Page d'accueil publique : tout peut être exploré.
+
+User-agent: *
+Disallow:
